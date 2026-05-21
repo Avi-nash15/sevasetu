@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SevaSetu - Local Service Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="brand auth-brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <strong>SevaSetu Login</strong>
+          <small>Resident and helper portal</small>
+        </div>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" type="button" data-auth-tab="login">Login</button>
+        <button class="auth-tab" type="button" data-auth-tab="register">Register</button>
+      </div>
+
+      <form class="auth-form active" id="loginForm">
+        <label>
+          Phone Number
+          <input type="tel" name="phone" placeholder="9876501234" pattern="[0-9]{10}" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Enter password" required>
+        </label>
+        <button class="primary-btn" type="submit">Login</button>
+        <p class="demo-note">Demo resident: 9876501234 / 1234<br>Demo helper: 9811122233 / 1234</p>
+      </form>
+
+      <form class="auth-form" id="registerForm">
+        <label>
+          Register As
+          <select name="role" id="registerRole" required>
+            <option value="resident">Resident</option>
+            <option value="helper">Helper</option>
+          </select>
+        </label>
+        <label>
+          Full Name
+          <input type="text" name="name" placeholder="Your name" required>
+        </label>
+        <label>
+          Phone Number
+          <input type="tel" name="phone" placeholder="10 digit mobile number" pattern="[0-9]{10}" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Create password" minlength="4" required>
+        </label>
+        <label>
+          Address / Area
+          <input type="text" name="area" placeholder="Flat number or working area" required>
+        </label>
+        <label class="helper-only hidden">
+          Main Skill
+          <select name="skill">
+            <option>Plumber</option>
+            <option>Gas Leak</option>
+            <option>Sanitation</option>
+            <option>Carpenter</option>
+            <option>Electrician</option>
+            <option>Cleaning</option>
+          </select>
+        </label>
+        <button class="primary-btn" type="submit">Create Account</button>
+      </form>
+    </div>
+  </section>
+
+  <header class="topbar app-shell hidden">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      <div>
+        <strong>SevaSetu</strong>
+        <small>Society Service Booking</small>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <button class="tab active" data-view="dashboard">Dashboard</button>
+      <button class="tab" data-view="book" data-role-nav="resident">Book Service</button>
+      <button class="tab" data-view="jobs">Requests</button>
+      <button class="tab" data-view="helpers">Helpers</button>
+    </nav>
+    <div class="user-tools">
+      <span class="user-chip" id="userChip">Guest</span>
+      <button class="secondary-btn compact" id="logoutBtn" type="button">Logout</button>
+      <button class="ghost-btn" id="resetBtn" type="button">Reset Demo</button>
+    </div>
+  </header>
+
+  <main class="app-shell hidden">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Emergency and daily repair support</span>
+        <h1>Book nearby trusted helpers for home and society problems.</h1>
+        <p>Residents can raise plumber, gas leak, sanitation, carpenter, electrician and cleaning requests from home. Nearby helpers can accept jobs and update the work status.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" type="button" data-jump="book" data-role-nav="resident">Book Now</button>
+          <button class="secondary-btn" type="button" data-jump="jobs">Track Requests</button>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Emergency service summary">
+        <div class="live-pill"><span></span> Live local help desk</div>
+        <div class="issue-grid">
+          <article><b>Gas leak</b><small>Priority dispatch</small></article>
+          <article><b>Plumber</b><small>Leakage and blockage</small></article>
+          <article><b>Sanitation</b><small>Society hygiene</small></article>
+          <article><b>Carpenter</b><small>Door and furniture</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="view active" id="dashboard">
+      <div class="section-head">
+        <div>
+          <h2>Society Dashboard</h2>
+          <p>Quick overview of active requests, helper availability and urgent issues.</p>
+        </div>
+        <button class="secondary-btn compact" id="exportBtn" type="button">Export JSON</button>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="dashboard-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Recent Requests</h3>
+            <span id="recentCount">0</span>
+          </div>
+          <div class="request-list" id="recentRequests"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Service Categories</h3>
+            <span>Demand</span>
+          </div>
+          <div class="category-bars" id="categoryBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="book">
+      <div class="section-head">
+        <div>
+          <h2>Book a Service</h2>
+          <p>Fill resident details and the system will suggest nearby helpers.</p>
+        </div>
+      </div>
+      <form class="booking-form" id="bookingForm">
+        <label>
+          Resident Name
+          <input type="text" name="resident" placeholder="e.g. Rahul Sharma" required>
+        </label>
+        <label>
+          Phone Number
+          <input type="tel" name="phone" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required>
+        </label>
+        <label>
+          Flat / Block
+          <input type="text" name="address" placeholder="e.g. B-304, Green Heights" required>
+        </label>
+        <label>
+          Service Type
+          <select name="category" required>
+            <option value="">Select problem</option>
+            <option>Plumber</option>
+            <option>Gas Leak</option>
+            <option>Sanitation</option>
+            <option>Carpenter</option>
+            <option>Electrician</option>
+            <option>Cleaning</option>
+          </select>
+        </label>
+        <label>
+          Priority
+          <select name="priority" required>
+            <option>Normal</option>
+            <option>High</option>
+            <option>Emergency</option>
+          </select>
+        </label>
+        <label>
+          Service Date
+          <input type="date" name="date" required>
+        </label>
+        <label>
+          Preferred Time
+          <input type="time" name="time" required>
+        </label>
+        <label class="wide">
+          Problem Description
+          <textarea name="description" rows="4" placeholder="Describe issue in short..." required></textarea>
+        </label>
+        <button class="primary-btn wide" type="submit">Submit Service Request</button>
+      </form>
+    </section>
+
+    <section class="view" id="jobs">
+      <div class="section-head">
+        <div>
+          <h2>Service Requests</h2>
+          <p>Search, assign helper, update status and close completed work.</p>
+        </div>
+      </div>
+      <div class="filters">
+        <input type="search" id="searchInput" placeholder="Search by resident, phone, helper or problem">
+        <select id="statusFilter">
+          <option value="All">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+        <select id="categoryFilter">
+          <option value="All">All Services</option>
+          <option>Plumber</option>
+          <option>Gas Leak</option>
+          <option>Sanitation</option>
+          <option>Carpenter</option>
+          <option>Electrician</option>
+          <option>Cleaning</option>
+        </select>
+      </div>
+      <div class="request-list" id="requestList"></div>
+    </section>
+
+    <section class="view" id="helpers">
+      <div class="section-head">
+        <div>
+          <h2>Nearby Helpers</h2>
+          <p>Available local workers with skills, rating and contact number.</p>
+        </div>
+      </div>
+      <div class="helpers-grid" id="helpersGrid"></div>
+    </section>
+  </main>
+
+  <template id="toastTemplate">
+    <div class="toast"></div>
+  </template>
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

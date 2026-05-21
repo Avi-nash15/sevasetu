@@ -1,0 +1,145 @@
+{
+  "appName": "SevaSetu",
+  "updatedAt": "2026-05-22T00:00:00.000Z",
+  "categories": [
+    "Plumber",
+    "Gas Leak",
+    "Sanitation",
+    "Carpenter",
+    "Electrician",
+    "Cleaning"
+  ],
+  "users": [
+    {
+      "id": "USR-101",
+      "role": "resident",
+      "name": "Neha Gupta",
+      "phone": "9876501234",
+      "password": "1234",
+      "address": "A-204, Green Heights"
+    },
+    {
+      "id": "USR-102",
+      "role": "resident",
+      "name": "Amit Tiwari",
+      "phone": "9876512345",
+      "password": "1234",
+      "address": "C-701, Green Heights"
+    },
+    {
+      "id": "USR-201",
+      "role": "helper",
+      "helperId": "HLP-101",
+      "name": "Ramesh Kumar",
+      "phone": "9811122233",
+      "password": "1234"
+    },
+    {
+      "id": "USR-202",
+      "role": "helper",
+      "helperId": "HLP-102",
+      "name": "Imran Ali",
+      "phone": "9822233344",
+      "password": "1234"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "HLP-101",
+      "name": "Ramesh Kumar",
+      "phone": "9811122233",
+      "area": "Green Heights Gate 2",
+      "distanceKm": 0.8,
+      "rating": 4.8,
+      "available": true,
+      "skills": ["Plumber", "Sanitation"]
+    },
+    {
+      "id": "HLP-102",
+      "name": "Imran Ali",
+      "phone": "9822233344",
+      "area": "Market Road",
+      "distanceKm": 1.1,
+      "rating": 4.7,
+      "available": true,
+      "skills": ["Gas Leak", "Plumber"]
+    },
+    {
+      "id": "HLP-103",
+      "name": "Sanjay Verma",
+      "phone": "9833344455",
+      "area": "Sector 9",
+      "distanceKm": 1.6,
+      "rating": 4.5,
+      "available": false,
+      "skills": ["Carpenter", "Electrician"]
+    },
+    {
+      "id": "HLP-104",
+      "name": "Pooja Singh",
+      "phone": "9844455566",
+      "area": "Lake View Colony",
+      "distanceKm": 0.6,
+      "rating": 4.9,
+      "available": true,
+      "skills": ["Cleaning", "Sanitation"]
+    },
+    {
+      "id": "HLP-105",
+      "name": "Arvind Patel",
+      "phone": "9855566677",
+      "area": "Main Chowk",
+      "distanceKm": 1.3,
+      "rating": 4.6,
+      "available": true,
+      "skills": ["Electrician", "Carpenter"]
+    }
+  ],
+  "requests": [
+    {
+      "id": "REQ-240501",
+      "userId": "USR-101",
+      "resident": "Neha Gupta",
+      "phone": "9876501234",
+      "address": "A-204, Green Heights",
+      "category": "Plumber",
+      "priority": "High",
+      "requestedDate": "2026-05-22",
+      "preferredTime": "10:30",
+      "description": "Kitchen sink pipe is leaking continuously.",
+      "status": "Accepted",
+      "helperId": "HLP-101",
+      "createdAt": "2026-05-21T08:20:00.000Z"
+    },
+    {
+      "id": "REQ-240502",
+      "userId": "USR-102",
+      "resident": "Amit Tiwari",
+      "phone": "9876512345",
+      "address": "C-701, Green Heights",
+      "category": "Gas Leak",
+      "priority": "Emergency",
+      "requestedDate": "2026-05-22",
+      "preferredTime": "09:00",
+      "description": "Gas smell near cylinder regulator, immediate help required.",
+      "status": "Pending",
+      "helperId": null,
+      "createdAt": "2026-05-21T09:05:00.000Z"
+    },
+    {
+      "id": "REQ-240503",
+      "userId": "USR-101",
+      "resident": "Neha Gupta",
+      "phone": "9876501234",
+      "address": "A-204, Green Heights",
+      "category": "Cleaning",
+      "priority": "Normal",
+      "requestedDate": "2026-05-20",
+      "preferredTime": "16:00",
+      "description": "Staircase cleaning needed after renovation dust.",
+      "status": "Completed",
+      "helperId": "HLP-104",
+      "createdAt": "2026-05-20T11:30:00.000Z"
+    }
+  ]
+}
